@@ -96,7 +96,7 @@
       <h2 class="section-titre" id="titre-rencontres">Photos &amp; rencontres</h2>
       <p class="intro-vie">Choisissez un événement pour découvrir son récit et ses photos.</p>
       <div class="evenements-grille">
-        <details class="album" id="evenement-reunion-taiarapu-ouest-2026-12-12" open>
+        <details class="album" id="evenement-reunion-taiarapu-ouest-2026-12-12">
           <summary>
             <span class="couverture-album">
               <img src="images/actualites/teahupoo-2026-12-12/photo-01-640.webp" width="640" height="480" alt="La réunion publique de Te Ora Hau à Teahupo’o" loading="lazy" decoding="async">
@@ -356,7 +356,7 @@
     })();
   </script>
 <script>
-(function(){function ouvrirEvenementLie(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}const section=document.getElementById("evenements"),el=document.getElementById(id);if(el&&el.tagName==="DETAILS"){el.open=true;el.style.scrollMarginTop="7rem";el.scrollIntoView({block:"start"});}}window.addEventListener("load",ouvrirEvenementLie);window.addEventListener("hashchange",ouvrirEvenementLie);})();
+(function(){function ouvrirEvenementLie(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}const section=document.getElementById("evenements"),el=document.getElementById(id);if(el&&el.tagName==="DETAILS"){if(id!=="evenement-reunion-taiarapu-ouest-2026-12-12")el.open=true;el.style.scrollMarginTop="7rem";el.scrollIntoView({block:"start"});}}window.addEventListener("load",ouvrirEvenementLie);window.addEventListener("hashchange",ouvrirEvenementLie);})();
 </script>
 </body>
 </html>
