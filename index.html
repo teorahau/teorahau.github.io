@@ -48,6 +48,16 @@
     .aiguillage .ico { font-size:1.45rem; }
     .aiguillage b { color:var(--bleu-fonce); font-size:1.02rem; }
     .aiguillage span:last-child { font-size:0.82rem; color:var(--gris); line-height:1.4; }
+
+    #facebook {scroll-margin-top:6rem;margin-top:2rem;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+    #facebook h2,#facebook h3 {margin:0 0 .7rem;text-align:left}
+    #facebook summary {cursor:pointer;padding:.8rem;background:#ebf3ff;color:#124791;border-radius:.6rem;font-weight:700}
+    #facebook details p {font-size:.9rem;margin:.6rem 0}
+    #facebook iframe {border:0;display:block;max-width:100%;margin:auto}
+    .photos-toh {overflow-y:auto;max-height:min(42vh,320px);padding-right:.5rem}
+    .photos-toh a {display:block;font-weight:700;padding-bottom:1rem}
+    .photos-toh img {display:block;width:100%;height:auto;border-radius:.7rem;margin-bottom:.4rem}
+    @media(max-width:760px){#facebook{grid-template-columns:minmax(0,1fr);padding:1rem}}
   </style>
 </head>
 <body>
@@ -157,6 +167,55 @@
       <h3>« Unissons-nous et luttons ensemble contre ce fléau »</h3>
       <p>Seule une prise de conscience collective changera les mentalités. Nous avons besoin de vous tous.</p>
     </div>
+
+    <section id="facebook" aria-labelledby="titre-facebook" class="carte">
+      <div>
+        <h2 id="titre-facebook">Te Ora Hau sur Facebook</h2>
+        <p>Suivez nos rencontres et nos actions contre les nuisances sonores.</p>
+        <a href="https://www.facebook.com/share/19ey61WfZi/" target="_blank" rel="noopener noreferrer" class="btn" style="background:#145bc2;color:white;margin:.8rem 0">Ouvrir la page Facebook ↗</a>
+        <details id="fil-meta">
+          <summary>Afficher le fil Facebook</summary>
+          <p>Si le fil reste vide, ouvrez la page avec le bouton ci-dessus. Facebook peut demander une connexion.</p>
+          <div id="cadre-meta"></div>
+        </details>
+      </div>
+      <div>
+        <h3>Les photos de l’association</h3>
+        <div class="photos-toh" tabindex="0" role="region" aria-label="Albums du site à faire défiler">
+          <a href="vie-association.html#evenement-reunion-taiarapu-ouest-2026-12-12">
+            <img loading="lazy" src="images/actualites/teahupoo-2026-12-12/photo-01-640.webp" alt="Réunion publique à Teahupo’o" width="640" height="480">
+            Teahupo’o · 12 décembre 2026
+          </a>
+          <a href="vie-association.html#evenement-aito-ukulele-2026">
+            <img loading="lazy" src="images/actualites/aito-ukulele-2026-11-14/photo-01-640.webp" alt="Journée ‘Aito ‘Ukulele à Papara" width="640" height="480">
+            Papara · 14 novembre 2026
+          </a>
+        </div>
+      </div>
+    </section>
+    <script>
+      (() => {
+        const panel = document.getElementById('fil-meta');
+        const host = document.getElementById('cadre-meta');
+        function renderFeed() {
+          if (!panel.open || !host.clientWidth) return;
+          const width = Math.min(500, host.clientWidth);
+          const height = Math.max(300, Math.min(520, Math.round(innerHeight * .6)));
+          if (host.firstChild && Number(host.firstChild.width) === width) return;
+          const frame = document.createElement('iframe');
+          frame.title = 'Publications Facebook de Te Ora Hau';
+          frame.width = width;
+          frame.height = height;
+          frame.src = 'https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fteorahau.net&tabs=timeline&adapt_container_width=true&small_header=true&hide_cover=false&show_facepile=false&width=' + width + '&height=' + height;
+          host.replaceChildren(frame);
+        }
+        panel.addEventListener('toggle', () => {
+          if (panel.open) renderFeed();
+          else host.replaceChildren();
+        });
+        if ('ResizeObserver' in window) new ResizeObserver(renderFeed).observe(host);
+      })();
+    </script>
   </main>
 
   <div id="footer-mount"></div>
