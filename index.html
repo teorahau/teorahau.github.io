@@ -51,9 +51,12 @@
 
     #facebook {scroll-margin-top:6rem;margin-top:2rem;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.5rem;align-items:start}
     #facebook h2,#facebook h3 {margin:0 0 .7rem;text-align:left}
-    #facebook summary {cursor:pointer;padding:.8rem;background:#ebf3ff;color:#124791;border-radius:.6rem;font-weight:700}
-    #facebook details p {font-size:.9rem;margin:.6rem 0}
-    #facebook iframe {border:0;display:block;max-width:100%;margin:auto}
+    #fil-toh {max-height:min(52vh,365px);overflow-y:auto;scroll-snap-type:y proximity;scrollbar-color:#14706d #edf5f6;padding-right:.45rem}
+    #fil-toh article {scroll-snap-align:start;padding:1rem;background:#f1f7f8;border-radius:.8rem;margin-bottom:.7rem;border-left:4px solid #13736e}
+    #fil-toh time {display:block;color:#355962;font-size:.87rem;margin-bottom:.3rem}
+    #fil-toh h3 {font-size:1.08rem;line-height:1.35;margin-bottom:.4rem}
+    #fil-toh p {line-height:1.5;margin:0 0 .55rem}
+    #fil-toh a {font-weight:700;color:#134f9e;text-decoration:underline}
     .photos-toh {overflow-y:auto;max-height:min(42vh,320px);padding-right:.5rem}
     .photos-toh a {display:block;font-weight:700;padding-bottom:1rem}
     .photos-toh img {display:block;width:100%;height:auto;border-radius:.7rem;margin-bottom:.4rem}
@@ -171,13 +174,28 @@
     <section id="facebook" aria-labelledby="titre-facebook" class="carte">
       <div>
         <h2 id="titre-facebook">Te Ora Hau sur Facebook</h2>
-        <p>Suivez nos rencontres et nos actions contre les nuisances sonores.</p>
-        <a href="https://www.facebook.com/share/19ey61WfZi/" target="_blank" rel="noopener noreferrer" class="btn" style="background:#145bc2;color:white;margin:.8rem 0">Ouvrir la page Facebook ↗</a>
-        <details id="fil-meta">
-          <summary>Afficher le fil Facebook</summary>
-          <p>Si le fil reste vide, ouvrez la page avec le bouton ci-dessus. Facebook peut demander une connexion.</p>
-          <div id="cadre-meta"></div>
-        </details>
+        <p style="margin:0 0 .8rem">Faites défiler les résumés de nos publications publiques ↓</p>
+        <div id="fil-toh" tabindex="0" role="region" aria-label="Sélection de publications de Te Ora Hau">
+          <article>
+            <time datetime="2026-12-22">22 décembre 2026</time>
+            <h3>Nuisances sonores et intervention de la gendarmerie</h3>
+            <p>Te Ora Hau relaie une publication de la Gendarmerie de Polynésie française sur ses interventions face aux nuisances sonores répétées.</p>
+            <a href="https://www.facebook.com/teorahau.net/posts/pfbid036HTnG5vrENLbCG6kn7Ewcsh48A8wwzErZyY2jssL1rNN2foSL1kjsnQS72uoFRp5l" target="_blank" rel="noopener noreferrer" aria-label="Lire sur Facebook la publication du 22 décembre 2026">Lire sur Facebook ↗</a>
+          </article>
+          <article>
+            <time datetime="2026-12-12">12 décembre 2026</time>
+            <h3>Moorea · Réunion à Teavaro</h3>
+            <p>L’association a annoncé aux habitants de Moorea que la réunion publique était avancée au jeudi 17 décembre à 9 h, à la mairie de Teavaro.</p>
+            <a href="https://www.facebook.com/teorahau.net/posts/pfbid02HvAU8dDkyAHmpRNPgdq5mW3yKCjtjv282jjqS98FKnNSDGEYm1ijyL5oTz4r1H48l" target="_blank" rel="noopener noreferrer" aria-label="Lire sur Facebook la publication du 12 décembre 2026">Lire sur Facebook ↗</a>
+          </article>
+          <article>
+            <time datetime="2026-11-15">15 novembre 2026</time>
+            <h3>Presqu’île · Rencontre à Teahupo’o</h3>
+            <p>Te Ora Hau a invité les habitants de Teahupo’o et des communes voisines à une réunion publique sur les nuisances sonores.</p>
+            <a href="https://www.facebook.com/teorahau.net/posts/pfbid0EHHByG61sqNLrZYGDvkStBg5uSSckFTMH9tjwP5FVuMAZtapf9VgHgMXvA7SnQ1sl" target="_blank" rel="noopener noreferrer" aria-label="Lire sur Facebook la publication du 15 novembre 2026">Lire sur Facebook ↗</a>
+          </article>
+        </div>
+        <a href="https://www.facebook.com/teorahau.net" target="_blank" rel="noopener noreferrer" class="btn" style="background:#145bc2;color:white;margin:.8rem 0 0">Toute l’actualité sur Facebook ↗</a>
       </div>
       <div>
         <h3>Les photos de l’association</h3>
@@ -193,29 +211,6 @@
         </div>
       </div>
     </section>
-    <script>
-      (() => {
-        const panel = document.getElementById('fil-meta');
-        const host = document.getElementById('cadre-meta');
-        function renderFeed() {
-          if (!panel.open || !host.clientWidth) return;
-          const width = Math.min(500, host.clientWidth);
-          const height = Math.max(300, Math.min(520, Math.round(innerHeight * .6)));
-          if (host.firstChild && Number(host.firstChild.width) === width) return;
-          const frame = document.createElement('iframe');
-          frame.title = 'Publications Facebook de Te Ora Hau';
-          frame.width = width;
-          frame.height = height;
-          frame.src = 'https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fteorahau.net&tabs=timeline&adapt_container_width=true&small_header=true&hide_cover=false&show_facepile=false&width=' + width + '&height=' + height;
-          host.replaceChildren(frame);
-        }
-        panel.addEventListener('toggle', () => {
-          if (panel.open) renderFeed();
-          else host.replaceChildren();
-        });
-        if ('ResizeObserver' in window) new ResizeObserver(renderFeed).observe(host);
-      })();
-    </script>
   </main>
 
   <div id="footer-mount"></div>
